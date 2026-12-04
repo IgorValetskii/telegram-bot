@@ -52,21 +52,16 @@ app.get("/schedule", (c) => {
 const expectedWebhookSecret = Buffer.from(WEBHOOK_SECRET);
 const webhookPath = "/telegram/webhook";
 
-app.post(webhookPath, async (c) => {
-    const secret = Buffer.from(c.req.header("X-Telegram-Bot-Api-Secret-Token") ?? "");
-    if (secret.length === 0 || secret.length !== expectedWebhookSecret.length ||
-        !timingSafeEqual(secret, expectedWebhookSecret)) {
-        return c.text("Forbidden", 403);
+app.post("/telegram/webhook", async (c) => {
+    if (c.req.header("X-Telegram-Bot-Api-Secret-Token") !== WEBHOOK_SECRET) {
+        return c.json({message: "Unauthorized"}, 401);
     }
 
-    const update = await c.req.json().catch(() => null);
-    if (!Number.isInteger(update?.update_id)) {
-        return c.text("Invalid Telegram update", 400);
-    }
+    const update = await c.req.json();
 
-    console.log("Telegram update received:", update.update_id);
-    return c.text("OK");
-});
+    console.log("webhook:", JSON.stringify(update, null, 2));
+    return c.json({});
+})
 
 app.notFound((c) => c.text("Not Found", 404));
 
