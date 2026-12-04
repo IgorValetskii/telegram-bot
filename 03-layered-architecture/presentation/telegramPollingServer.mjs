@@ -11,7 +11,7 @@ export const telegramPollingServer = {
 
             const { message } = update;
             if (typeof message?.text === "string") {
-                await echoMessageUseCase.execute(message.chat.id, message.text);
+                await echoMessageUseCase.execute({ chatId: message.chat.id, text: message.text });
             }
 
             this.offset = update.update_id + 1;
