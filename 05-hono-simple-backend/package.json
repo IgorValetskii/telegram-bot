@@ -5,6 +5,6 @@
   },
   "scripts": {
     "start": "node index.mjs",
-    "tunnel": "ngrok http 3005"
+    "tunnel": "ngrok http 3002"
   }
 }

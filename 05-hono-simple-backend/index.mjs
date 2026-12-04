@@ -1,6 +1,7 @@
 ﻿import { serve } from "@hono/node-server";
 import { Hono } from "hono";
-import {TELEGRAM_TOKEN} from "../token.mjs";
+import { TELEGRAM_TOKEN, WEBHOOK_SECRET } from "../token.mjs";
+import { timingSafeEqual } from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 3002);
 const app = new Hono();
@@ -48,18 +49,53 @@ app.get("/schedule", (c) => {
     return c.json(filtered);
 });
 
+const expectedWebhookSecret = Buffer.from(WEBHOOK_SECRET);
+const webhookPath = "/telegram/webhook";
+
+app.post(webhookPath, async (c) => {
+    const secret = Buffer.from(c.req.header("X-Telegram-Bot-Api-Secret-Token") ?? "");
+    if (secret.length === 0 || secret.length !== expectedWebhookSecret.length ||
+        !timingSafeEqual(secret, expectedWebhookSecret)) {
+        return c.text("Forbidden", 403);
+    }
+
+    const update = await c.req.json().catch(() => null);
+    if (!Number.isInteger(update?.update_id)) {
+        return c.text("Invalid Telegram update", 400);
+    }
+
+    console.log("Telegram update received:", update.update_id);
+    return c.text("OK");
+});
+
 app.notFound((c) => c.text("Not Found", 404));
 
-serve({fetch: app.fetch, port: PORT}, async (info) => {
+const server = serve({fetch: app.fetch, port: PORT}, async (info) => {
     console.log(`Server is running on http://localhost:${info.port}`);
 
-    const webhookUrl = "https://shortwave-storm-snuggle.ngrok-free.dev" + "/telegram/webhook";
+    const webhookUrl = new URL(webhookPath, "https://shortwave-storm-snuggle.ngrok-free.dev");
+    try {
+        await setWebHook(webhookUrl.href);
+        console.log("Telegram webhook registered");
+    } catch (error) {
+        console.error("Telegram webhook registration failed:", error.message);
+        process.exitCode = 1;
+        server.close();
+    }
+});
 
+async function setWebHook(url) {
+    if (!/^[A-Za-z0-9_-]{1,256}$/.test(WEBHOOK_SECRET) || /\s/.test(WEBHOOK_SECRET)) {
+        throw new Error("Invalid WEBHOOK_SECRET format");
+    }
     const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/setWebhook`, {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({url: webhookUrl}),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, secret_token: WEBHOOK_SECRET }),
     });
-    const result = await response.json();
-    console.log("setWebhook:", result);
-});
+    const data = await response.json();
+    if (!data.ok) {
+        throw new Error(data.description ?? "Telegram setWebhook failed");
+    }
+    return data.result;
+}
