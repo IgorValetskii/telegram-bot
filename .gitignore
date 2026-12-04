@@ -1,3 +1,4 @@
 /token.mjs
 /.idea/
 /node_modules/
+/05-hono-simple-backend/node_modules/
