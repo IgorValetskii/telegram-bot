@@ -1,6 +1,6 @@
-﻿import { serve } from "@hono/node-server";
+import { serve } from "@hono/node-server";
 import { Hono } from "hono";
-import { TELEGRAM_TOKEN, WEBHOOK_SECRET } from "../token.mjs";
+import { TELEGRAM_TOKEN, WEBHOOK_SECRET } from "./token.mjs";
 import { timingSafeEqual } from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 3002);

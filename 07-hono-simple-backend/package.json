@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "tunnel": "ngrok http 3002"
+  }
+}

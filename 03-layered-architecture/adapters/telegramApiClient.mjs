@@ -1,4 +1,4 @@
-﻿import { TELEGRAM_TOKEN } from "../../token.mjs";
+import { TELEGRAM_TOKEN } from "../token.mjs";
 
 export const telegramApiClient = {
     async getUpdates(offset) {
