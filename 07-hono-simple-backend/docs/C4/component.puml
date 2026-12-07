@@ -1,0 +1,58 @@
+@startuml
+!include <C4/C4_Component>
+
+title Components - Bot Backend
+
+System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot API.")
+System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
+System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+
+Container_Boundary(backend, "Bot Backend") {
+    Component(entry, "index.mjs", "Node.js", "Starts the HTTP server and registers the webhook.")
+
+    Boundary(presentation, "Presentation") {
+        Component(app, "httpApp", "Hono", "Mounts the webhook routes and handles unmatched paths.")
+        Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and dispatches incoming text.")
+    }
+
+    Boundary(application, "Application") {
+        Component(start, "startUseCase", "JavaScript", "Sends a greeting and command help.")
+        Component(currentWeather, "weatherUseCase", "JavaScript", "Formats current weather or a lookup error.")
+        Component(convert, "convertCurrencyUseCase", "JavaScript", "Validates an amount and converts it to USD.")
+        Component(text, "textMessageUseCase", "JavaScript", "Directs users who send plain text to /start.")
+        Component(unknown, "unknownCommandUseCase", "JavaScript", "Replies with help for an unknown command.")
+    }
+
+    Boundary(adapters, "Adapters") {
+        Component(telegramClient, "telegramApiClient", "JavaScript, Fetch API", "Registers the webhook and sends chat messages.")
+        Component(weatherClient, "weatherApiClient", "JavaScript, Fetch API", "Fetches and validates current weather.")
+        Component(currencyClient, "frankfurterApiClient", "JavaScript, Fetch API", "Fetches and validates the reference exchange rate.")
+    }
+}
+
+Rel(telegram, app, "Delivers updates to POST /telegram/webhook", "HTTPS, JSON")
+Rel(entry, app, "Serves httpApp.fetch")
+Rel(entry, routes, "Reads webhookPath for registration")
+Rel(entry, telegramClient, "Calls setWebhook at startup")
+Rel(app, routes, "Mounts webhook routes")
+
+Rel(routes, start, "Dispatches /start")
+Rel(routes, currentWeather, "Dispatches /weather")
+Rel(routes, convert, "Dispatches /convert")
+Rel(routes, text, "Dispatches plain text")
+Rel(routes, unknown, "Dispatches unknown commands")
+
+Rel(start, telegramClient, "Sends a reply")
+Rel(currentWeather, telegramClient, "Sends a reply")
+Rel(convert, telegramClient, "Sends a reply")
+Rel(text, telegramClient, "Sends a reply")
+Rel(unknown, telegramClient, "Sends a reply")
+Rel(currentWeather, weatherClient, "Gets current conditions")
+Rel(convert, currencyClient, "Gets a USD exchange rate for non-USD input")
+
+Rel(telegramClient, telegram, "Calls setWebhook and sendMessage", "HTTPS, JSON")
+Rel(weatherClient, weather, "Calls GET /v1/current.json", "HTTPS, JSON")
+Rel(currencyClient, currency, "Calls GET /v2/rate/{currency}/usd", "HTTPS, JSON")
+
+SHOW_LEGEND()
+@enduml

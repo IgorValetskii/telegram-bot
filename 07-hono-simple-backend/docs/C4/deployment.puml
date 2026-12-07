@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Deployment>
+
+title Deployment - Local Telegram Bot with ngrok
+
+System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot API.")
+System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
+System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+
+Deployment_Node(ngrokCloud, "ngrok Cloud", "Managed service") {
+    Container(endpoint, "Public Webhook Endpoint", "https://example.ngrok-free.dev", "Accepts incoming Telegram webhook requests.")
+}
+
+Deployment_Node(workstation, "Developer Workstation", "Local machine") {
+    Container(agent, "ngrok Agent", "ngrok CLI", "Forwards requests from the public endpoint to the local HTTP server.")
+
+    Deployment_Node(runtime, "Node.js Process", "Node.js") {
+        Container(backend, "Bot Backend", "Hono, @hono/node-server", "Runs index.mjs and listens on PORT (default 3002).")
+    }
+}
+
+Rel(telegram, endpoint, "Posts updates to /telegram/webhook", "HTTPS")
+Rel(endpoint, agent, "Delivers requests over the tunnel established by the agent", "ngrok tunnel")
+Rel(agent, backend, "Forwards POST /telegram/webhook to localhost:3002 by default", "HTTP")
+Rel(backend, telegram, "Registers the public webhook URL and sends replies", "HTTPS")
+Rel(backend, weather, "Gets current weather", "HTTPS")
+Rel(backend, currency, "Gets USD exchange rates", "HTTPS")
+
+SHOW_LEGEND()
+@enduml

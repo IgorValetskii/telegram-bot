@@ -1,19 +1,24 @@
 ﻿# Telegram Bot Architecture Guidelines for Agents
 
-Use `03-layered-architecture/` as the reference when extending the bot. Follow a lightweight three-layer architecture with clear responsibilities and names drawn from Clean Architecture. `01-simplest-bot/` serves as a minimal example.
+The bot runs as a Node.js HTTP server with Hono. The entry point, `index.mjs`, starts the server and registers the Telegram webhook through `telegramApiClient`.
 
 ## Layer responsibilities
 
-| Layer | Current module | Responsibility |
+| Layer | Modules | Responsibility |
 | --- | --- | --- |
-| `presentation/` | `telegramPollingServer.mjs` | Starts polling, tracks the update offset, extracts input from incoming updates, and invokes application use cases. |
-| `application/` | `echoMessageUseCase.mjs` | Implements bot behavior, such as composing the echo response, using the inputs required by the use case. |
-| `adapters/` | `telegramApiClient.mjs` | Sends HTTP requests to Telegram, builds Bot API parameters, and checks API responses. |
+| `presentation/` | `httpApp.mjs`, `telegramWebhookRoutes.mjs` | Mounts the webhook routes on the main Hono app. The Telegram route validates the webhook secret, extracts input from incoming updates, and dispatches to use cases. |
+| `application/` | Command and message use cases | Implements bot behavior, composes replies, and calls adapters for external data and message delivery. |
+| `adapters/` | `telegramApiClient.mjs`, `weatherApiClient.mjs`, `frankfurterApiClient.mjs` | Builds HTTP requests to external APIs and validates their responses. |
 
 ## Development rules
 
 - Add use cases to `application/`, incoming update handling to `presentation/`, and external API integrations to `adapters/`.
-- Create each object directly as an object literal in its own module and use a named export. Match the filename to the object name and use the `UseCase` suffix for use cases.
-- Import concrete objects directly. Presentation may call application use cases and fetch updates through the Telegram adapter. Application use cases may call the adapter to send messages. Pass only the data the receiving layer needs, such as `chatId` and `text`.
+- Define each use case and API client as an object literal in its own module with a named export. Match the filename to the object name and use the `UseCase` suffix for use cases.
+- Import concrete objects directly. Webhook handlers call application use cases and pass only the inputs they need, such as `chatId` and `city`. Use cases send replies through `telegramApiClient`.
+- Route plain text to `textMessageUseCase` and unknown commands to `unknownCommandUseCase`. Each use case sends its own help message.
 - Keep the design to three layers. Avoid classes, factories, dependency inversion, separate entities, and interfaces.
-- Keep `index.mjs` as the entry point that imports and starts `telegramPollingServer`.
+
+## Documentation
+
+- [README.md](README.md) lists the bot commands.
+- [docs/C4/](docs/C4/) contains the context, container, component, and deployment diagrams.
