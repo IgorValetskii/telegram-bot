@@ -4,17 +4,6 @@ export const telegramApiClient = {
 
     baseUrl: `https://api.telegram.org/bot${TELEGRAM_TOKEN}`,
 
-    async getUpdates(offset) {
-        const response = await fetch(
-            `${this.baseUrl}/getUpdates?offset=${offset}`,
-        );
-        const data = await response.json();
-        if (!data.ok) {
-            throw new Error(data.description ?? "Telegram getUpdates failed");
-        }
-        return data.result;
-    },
-
     async sendMessage(chatId, text) {
         const response = await fetch(
             `${this.baseUrl}/sendMessage`,

@@ -2,6 +2,7 @@ import {Hono} from "hono";
 import {WEBHOOK_SECRET} from "../token.mjs";
 import {convertCurrencyUseCase} from "../application/convertCurrencyUseCase.mjs";
 import {startUseCase} from "../application/startUseCase.mjs";
+import {textMessageUseCase} from "../application/textMessageUseCase.mjs";
 import {unknownCommandUseCase} from "../application/unknownCommandUseCase.mjs";
 import {weatherUseCase} from "../application/weatherUseCase.mjs";
 
@@ -17,7 +18,12 @@ telegramWebhookRoutes.post(webhookPath, async (c) => {
 
     const chatId = message?.chat?.id;
     const text = typeof message?.text === "string" ? message.text.trim() : "";
-    if (chatId == null || !text.startsWith("/")) {
+    if (chatId == null || !text) {
+        return c.json({});
+    }
+
+    if (!text.startsWith("/")) {
+        await textMessageUseCase.execute({chatId});
         return c.json({});
     }
 
