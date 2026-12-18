@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+
+title Bot Backend | Unrecognized message
+
+System_Ext(telegram, "Telegram", "Delivers updates and receives replies.")
+
+Container_Boundary(backend, "Bot Backend") {
+    Boundary(presentation, "Presentation") {
+        Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and extracts message data.")
+        Component(presenter, "unrecognizedMessagePresenter", "JavaScript", "Lists /convert and /weather.")
+    }
+
+    Boundary(application, "Application") {
+        Component(useCase, "unrecognizedMessageUseCase", "JavaScript", "Selects help for text, unknown commands and media.")
+    }
+
+    Boundary(adapters, "Adapters") {
+        Component(sender, "telegramApiClient", "Fetch API", "Sends text to the selected chat.")
+    }
+}
+
+Rel(telegram, routes, "POST /telegram/webhook", "HTTPS")
+Rel(routes, useCase, "Other messages", "chatId")
+Rel(useCase, presenter, "Requests reply text")
+Rel(useCase, sender, "Sends reply", "chatId, text")
+Rel(sender, telegram, "sendMessage", "HTTPS")
+
+@enduml

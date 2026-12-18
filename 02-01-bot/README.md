@@ -18,3 +18,12 @@ Starting the bot registers the Telegram webhook. To run the tunnel in a separate
 - `/convert 100 USD EUR` converts a positive amount between two currencies and shows the rate and its date. Decimal commas and points are accepted.
 
 Commands are case-insensitive and support the group suffix, for example `/Weather@MyBot Минск`. Other messages show the two available actions.
+
+## Diagrams by use case
+
+| Use case | User interaction | C4 components |
+| --- | --- | --- |
+| Start greeting | [Scenario](docs/use-cases/user/uc-start-greeting.puml) | [Components](docs/C4/components/start-greeting.puml) |
+| Currency conversion | [Scenario](docs/use-cases/user/uc-convert-currency.puml) | [Components](docs/C4/components/convert-currency.puml) |
+| Current weather | [Scenario](docs/use-cases/user/uc-get-weather.puml) | [Components](docs/C4/components/get-weather.puml) |
+| Unrecognized message | [Scenario](docs/use-cases/user/uc-unrecognized-message.puml) | [Components](docs/C4/components/unrecognized-message.puml) |

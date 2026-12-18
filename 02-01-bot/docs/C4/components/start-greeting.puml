@@ -1,0 +1,29 @@
+@startuml
+!include <C4/C4_Component>
+
+title Bot Backend | Welcome message
+
+System_Ext(telegram, "Telegram", "Delivers updates and receives replies.")
+
+Container_Boundary(backend, "Bot Backend") {
+    Boundary(presentation, "Presentation") {
+        Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and extracts message data.")
+        Component(presenter, "startGreetingPresenter", "JavaScript", "Greets by name when available and shows examples.")
+    }
+
+    Boundary(application, "Application") {
+        Component(useCase, "startGreetingUseCase", "JavaScript", "Requests a welcome message for the sender.")
+    }
+
+    Boundary(adapters, "Adapters") {
+        Component(sender, "telegramApiClient", "Fetch API", "Sends text to the selected chat.")
+    }
+}
+
+Rel(telegram, routes, "POST /telegram/webhook", "HTTPS")
+Rel(routes, useCase, "/start", "chatId, firstName")
+Rel(useCase, presenter, "Requests reply text")
+Rel(useCase, sender, "Sends reply", "chatId, text")
+Rel(sender, telegram, "sendMessage", "HTTPS")
+
+@enduml

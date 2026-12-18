@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Component>
+
+title Bot Backend | Current weather
+
+System_Ext(telegram, "Telegram", "Delivers updates and receives replies.")
+System_Ext(provider, "WeatherAPI", "Provides current weather.")
+
+Container_Boundary(backend, "Bot Backend") {
+    Boundary(presentation, "Presentation") {
+        Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and extracts message data.")
+        Component(presenter, "getWeatherPresenter", "JavaScript", "Formats local time, conditions or an error.")
+    }
+
+    Boundary(application, "Application") {
+        Component(useCase, "getWeatherUseCase", "JavaScript", "Checks the city and selects a report or error.")
+    }
+
+    Boundary(adapters, "Adapters") {
+        Component(sender, "telegramApiClient", "Fetch API", "Sends text to the selected chat.")
+        Component(client, "weatherApiClient", "Fetch API", "Validates the WeatherAPI response.")
+    }
+}
+
+Rel(telegram, routes, "POST /telegram/webhook", "HTTPS")
+Rel(routes, useCase, "/weather", "chatId, city")
+Rel(useCase, presenter, "Requests reply text")
+Rel(useCase, sender, "Sends reply", "chatId, text")
+Rel(sender, telegram, "sendMessage", "HTTPS")
+Rel(useCase, client, "Gets current conditions")
+Rel(client, provider, "GET /v1/current.json", "HTTPS")
+
+@enduml

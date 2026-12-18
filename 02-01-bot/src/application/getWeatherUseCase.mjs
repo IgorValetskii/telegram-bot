@@ -1,30 +1,24 @@
 import {telegramApiClient} from "../adapters/telegramApiClient.mjs";
 import {weatherApiClient} from "../adapters/weatherApiClient.mjs";
-
-const hint = "Формат: /weather <город>\nНапример: /weather Минск";
+import {getWeatherPresenter} from "../presentation/getWeatherPresenter.mjs";
 
 export const getWeatherUseCase = {
     async execute({chatId, city}) {
         if (!city) {
-            return telegramApiClient.sendMessage(chatId, `🤔 Не указан город.\n${hint}`);
+            return telegramApiClient.sendMessage(chatId, getWeatherPresenter.missingCity());
         }
 
         let weather;
         try {
             weather = await weatherApiClient.getCurrentWeather(city);
         } catch {
-            return telegramApiClient.sendMessage(chatId, "⚠️ Сервис погоды сейчас недоступен, попробуй позже.");
+            return telegramApiClient.sendMessage(chatId, getWeatherPresenter.serviceUnavailable());
         }
 
         if (!weather) {
-            return telegramApiClient.sendMessage(chatId, `❌ Не нашёл город «${city}».\n${hint}`);
+            return telegramApiClient.sendMessage(chatId, getWeatherPresenter.cityNotFound(city));
         }
 
-        const {name, country, localTime, condition, temperature, feelsLike, wind, humidity} = weather;
-        await telegramApiClient.sendMessage(chatId, [
-            `🌤 ${name}, ${country} (${localTime})`,
-            `${condition}, ${temperature}°C (ощущается как ${feelsLike}°C)`,
-            `Ветер ${wind} км/ч, влажность ${humidity}%`,
-        ].join("\n"));
+        await telegramApiClient.sendMessage(chatId, getWeatherPresenter.currentWeather(weather));
     },
 };

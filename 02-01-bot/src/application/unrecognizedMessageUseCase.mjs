@@ -1,11 +1,8 @@
 import {telegramApiClient} from "../adapters/telegramApiClient.mjs";
+import {unrecognizedMessagePresenter} from "../presentation/unrecognizedMessagePresenter.mjs";
 
 export const unrecognizedMessageUseCase = {
     async execute({chatId}) {
-        await telegramApiClient.sendMessage(chatId, [
-            "Рад буду помочь, выбери команду:",
-            "/convert <сумма> <из валюты> <в валюту> — конвертация, например /convert 100 USD EUR",
-            "/weather <город> — погода сейчас, например /weather Минск",
-        ].join("\n"));
+        await telegramApiClient.sendMessage(chatId, unrecognizedMessagePresenter.commandHelp());
     },
 };
