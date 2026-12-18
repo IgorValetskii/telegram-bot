@@ -5,15 +5,11 @@ const hint = "Формат: /convert <сумма> <из валюты> <в вал
 const resultFormat = new Intl.NumberFormat("en-US", {maximumFractionDigits: 4});
 
 export const convertCurrencyUseCase = {
-    async execute({chatId, args}) {
-        const match = /^(\d+(?:[.,]\d+)?|[.,]\d+)\s+([a-z]{3})\s+([a-z]{3})$/i.exec(args);
-        const amount = match ? Number(match[1].replace(",", ".")) : NaN;
-        if (!Number.isFinite(amount) || amount <= 0) {
+    async execute({chatId, amount, from, to}) {
+        if (!Number.isFinite(amount) || amount <= 0 || !from || !to) {
             return telegramApiClient.sendMessage(chatId, `🤔 Не понял запрос.\n${hint}`);
         }
 
-        const from = match[2].toUpperCase();
-        const to = match[3].toUpperCase();
         let quote;
         try {
             quote = from === to
