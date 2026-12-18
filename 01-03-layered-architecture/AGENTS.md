@@ -1,6 +1,6 @@
-﻿# Telegram Bot Architecture Guidelines for Agents
+# Telegram Bot Architecture Guidelines for Agents
 
-Use `03-layered-architecture/` as the reference when extending the bot. Follow a lightweight three-layer architecture with clear responsibilities and names drawn from Clean Architecture. `01-simplest-bot/` serves as a minimal example.
+Follow a lightweight three-layer architecture with clear responsibilities and names drawn from Clean Architecture. `../01-01-simplest-bot` serves as a minimal example.
 
 ## Layer responsibilities
 
