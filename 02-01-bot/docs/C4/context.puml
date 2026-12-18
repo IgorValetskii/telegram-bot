@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Context>
+
+title System Context - Telegram Bot
+
+Person(user, "Bot User", "Asks for weather and currency conversions in a Telegram chat.")
+System(bot, "Telegram Bot", "Provides current weather, conversion to USD, and command help.")
+System_Ext(telegram, "Telegram", "Hosts the chat and delivers messages between the user and the bot.")
+System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
+System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+
+Rel(user, telegram, "Sends commands and reads replies in the Telegram app")
+Rel(telegram, bot, "Delivers incoming messages")
+Rel(bot, telegram, "Sends chat replies")
+Rel(bot, weather, "Looks up current weather")
+Rel(bot, currency, "Looks up exchange rates to USD")
+
+SHOW_LEGEND()
+@enduml

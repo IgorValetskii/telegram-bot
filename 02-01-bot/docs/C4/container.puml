@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+
+title Containers - Telegram Bot
+
+System_Ext(telegram, "Telegram", "Delivers updates and exposes the Telegram Bot API.")
+System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
+System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+
+System_Boundary(bot, "Telegram Bot") {
+    Container(backend, "Bot Backend", "Node.js, Hono", "Authenticates webhook requests, dispatches commands, and sends replies.")
+}
+
+Rel(telegram, backend, "Delivers message updates to POST /telegram/webhook", "HTTPS, JSON")
+Rel(backend, telegram, "Registers the webhook via setWebhook and sends replies via sendMessage", "HTTPS, JSON")
+Rel(backend, weather, "Gets current conditions via GET /v1/current.json", "HTTPS, JSON")
+Rel(backend, currency, "Gets the reference rate via GET /v2/rate/{currency}/usd", "HTTPS, JSON")
+
+SHOW_LEGEND()
+@enduml
