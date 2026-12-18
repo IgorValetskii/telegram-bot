@@ -15,7 +15,7 @@ The bot runs as a Node.js HTTP server with Hono. The entry point, `src/index.mjs
 - Add use cases to `src/application/`, incoming update handling to `src/presentation/`, and external API integrations to `src/adapters/`.
 - Define each use case and API client as an object literal in its own module with a named export. Match the filename to the object name and use the `UseCase` suffix for use cases.
 - Import concrete objects directly. Webhook handlers call application use cases and pass only the inputs they need, such as `chatId` and `city`. Use cases send replies through `telegramApiClient`.
-- Route plain text to `textMessageUseCase` and unknown commands to `unknownCommandUseCase`. Each use case sends its own help message.
+- Route plain text, unknown commands and non-text messages to `unrecognizedMessageUseCase`. Show only `/convert` and `/weather` in the help message.
 - Keep the design to three layers. Avoid classes, factories, dependency inversion, separate entities, and interfaces.
 
 ## Documentation

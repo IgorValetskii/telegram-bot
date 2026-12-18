@@ -14,15 +14,14 @@ export const weatherApiClient = {
         }
 
         const data = await response.json();
-        const name = data?.location?.name;
-        const temperature = data?.current?.temp_c;
+        const {name, country, localtime: localTime} = data?.location ?? {};
+        const {temp_c: temperature, feelslike_c: feelsLike, wind_kph: wind, humidity} = data?.current ?? {};
         const condition = data?.current?.condition?.text;
-        if (typeof name !== "string" || !name.trim()
-            || !Number.isFinite(temperature)
-            || typeof condition !== "string" || !condition.trim()) {
+        if (![name, country, localTime, condition].every(value => typeof value === "string" && value.trim())
+            || ![temperature, feelsLike, wind, humidity].every(Number.isFinite)) {
             throw new Error("WeatherAPI returned invalid weather data");
         }
 
-        return {name, temperature, condition};
+        return {name, country, localTime, temperature, condition, feelsLike, wind, humidity};
     },
 };

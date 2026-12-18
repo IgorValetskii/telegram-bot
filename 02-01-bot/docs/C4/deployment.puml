@@ -24,7 +24,7 @@ Rel(endpoint, agent, "Delivers requests over the tunnel established by the agent
 Rel(agent, backend, "Forwards POST /telegram/webhook to localhost:3002 by default", "HTTP")
 Rel(backend, telegram, "Registers the public webhook URL and sends replies", "HTTPS")
 Rel(backend, weather, "Gets current weather", "HTTPS")
-Rel(backend, currency, "Gets USD exchange rates", "HTTPS")
+Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
 
 SHOW_LEGEND()
 @enduml
