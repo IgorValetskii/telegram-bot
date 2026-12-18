@@ -1,0 +1,27 @@
+@startuml
+title Выбор команды после непонятного сообщения
+hide footbox
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #E1F4F1
+  ParticipantBorderColor #14766D
+  ArrowColor #24516D
+  GroupHeaderBackgroundColor #DBEAF8
+}
+actor "Пользователь" as user
+participant "Система" as bot
+
+alt Обычный текст
+    user -> bot : привет
+else Неизвестная команда
+    user -> bot : /foo
+else Сообщение без текста
+    user -> bot : Отправляет стикер или фотографию
+end
+
+bot --> user : «Рад буду помочь, выбери команду:\n/convert <сумма> <из валюты> <в валюту> — конвертация, например /convert 100 USD EUR\n/weather <город> — погода сейчас, например /weather Минск»
+note over user, bot
+Бот отвечает на новые сообщения. При редактировании сообщения ответа нет.
+end note
+
+@enduml

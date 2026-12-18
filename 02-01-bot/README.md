@@ -1,5 +1,15 @@
 # Telegram-bot
-![img.png](img.png)
+
+## Run locally
+
+Use Node.js 20+ with pnpm 10.34.10 and a local `token.mjs` in the project root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm start
+```
+
+Starting the bot registers the Telegram webhook. To run the tunnel in a separate terminal, use `pnpm run tunnel` with ngrok installed.
 
 ## Commands
 

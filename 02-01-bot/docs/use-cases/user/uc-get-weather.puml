@@ -1,0 +1,37 @@
+@startuml
+title Текущая погода в городе
+hide footbox
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #E1F4F1
+  ParticipantBorderColor #14766D
+  ArrowColor #24516D
+  GroupHeaderBackgroundColor #DBEAF8
+}
+actor "Пользователь" as user
+participant "Система" as bot
+
+note over user, bot
+Город можно указать на русском или английском, в том числе несколькими словами.
+Примеры команд — /weather New York и /Weather@MyBot Минск в группе.
+end note
+
+alt Город найден
+    user -> bot : /weather Минск
+    bot --> user : «🌤 Минск, Belarus (2026-11-11 14:30)\nПасмурно, 3°C (ощущается как -0.4°C)\nВетер 14.4 км/ч, влажность 81%»
+    note right of bot
+        Время указано по месту.
+        Описание погоды — на русском языке.
+    end note
+else Город не указан
+    user -> bot : /weather
+    bot --> user : «🤔 Не указан город.\nФормат: /weather <город>\nНапример: /weather Минск»
+else Город не найден
+    user -> bot : /weather Nowhereville
+    bot --> user : «❌ Не нашёл город «Nowhereville».\nФормат: /weather <город>\nНапример: /weather Минск»
+else Сводка временно недоступна
+    user -> bot : /weather Минск
+    bot --> user : «⚠️ Сервис погоды сейчас недоступен, попробуй позже.»
+end
+
+@enduml

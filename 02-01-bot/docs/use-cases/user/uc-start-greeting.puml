@@ -1,0 +1,26 @@
+@startuml
+title Знакомство с ботом
+hide footbox
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #E1F4F1
+  ParticipantBorderColor #14766D
+  ArrowColor #24516D
+  GroupHeaderBackgroundColor #DBEAF8
+}
+actor "Пользователь" as user
+participant "Система" as bot
+
+user -> bot : /start
+note over user, bot
+Команды работают в любом регистре, в том числе /START.
+Лишние пробелы не влияют на результат. В группе можно добавить @MyBot.
+end note
+
+alt В профиле указано имя
+    bot --> user : «👋 Привет, Аня! Я умею конвертировать валюты и показывать погоду.\nПопробуй, например:\n/convert 100 USD EUR\n/weather Минск»
+else Имя отсутствует
+    bot --> user : «👋 Привет! Я умею конвертировать валюты и показывать погоду.\nПопробуй, например:\n/convert 100 USD EUR\n/weather Минск»
+end
+
+@enduml
