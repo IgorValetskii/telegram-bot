@@ -29,6 +29,10 @@ Use the repository's `render.yaml` as a Blueprint. The service runs from `02-01-
 
 Starting a local instance with the same Telegram token replaces the deployed webhook. Use a separate bot for local testing.
 
+## Health check
+
+Open `/health` on the deployed service or run `curl -i http://localhost:3002/health` locally. A running server returns HTTP 200 with `{"status":"ok"}`. This public endpoint requires no credentials and makes no external API calls.
+
 ## Commands
 
 - `/start` greets the user by name when available and shows two examples.
