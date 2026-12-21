@@ -5,6 +5,7 @@ import {startGreetingUseCase} from "../application/startGreetingUseCase.mjs";
 import {unrecognizedMessageUseCase} from "../application/unrecognizedMessageUseCase.mjs";
 import {getWeatherUseCase} from "../application/getWeatherUseCase.mjs";
 import {getJokeUseCase} from "../application/getJokeUseCase.mjs";
+import {getDogPhotoUseCase} from "../application/getDogPhotoUseCase.mjs";
 
 export const webhookPath = "/telegram/webhook";
 export const telegramWebhookRoutes = new Hono();
@@ -38,6 +39,9 @@ telegramWebhookRoutes.post(webhookPath, async (c) => {
         switch (command) {
             case "/start":
                 await startGreetingUseCase.execute({chatId, firstName: message.from?.first_name?.trim() || null});
+                break;
+            case "/dog":
+                await getDogPhotoUseCase.execute({chatId});
                 break;
             case "/joke":
                 await getJokeUseCase.execute({chatId, category: args.join(" ") || null});

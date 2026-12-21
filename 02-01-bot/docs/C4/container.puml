@@ -7,16 +7,19 @@ System_Ext(telegram, "Telegram", "Delivers updates and exposes the Telegram Bot 
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
 System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
+System_Ext(dogs, "Dog CEO", "Provides random dog photo URLs and hosts the images.")
 
 System_Boundary(bot, "Telegram Bot") {
     Container(backend, "Bot Backend", "Node.js, Hono", "Authenticates webhook requests, dispatches commands, and sends replies.")
 }
 
-Rel(telegram, backend, "Delivers message updates to POST /telegram/webhook", "HTTPS, JSON")
-Rel(backend, telegram, "Registers the webhook via setWebhook and sends replies via sendMessage", "HTTPS, JSON")
+Rel_U(telegram, backend, "POST /telegram/webhook", "HTTPS, JSON")
+Rel_D(backend, telegram, "setWebhook, sendMessage, sendPhoto", "HTTPS, JSON")
 Rel(backend, weather, "Gets current conditions via GET /v1/current.json", "HTTPS, JSON")
 Rel(backend, currency, "Gets the rate via GET /v2/rate/{from}/{to}", "HTTPS, JSON")
 Rel(backend, jokes, "GET /joke/{category}?safe-mode", "HTTPS, JSON")
+Rel(backend, dogs, "GET /api/breeds/image/random", "HTTPS, JSON")
+Rel(telegram, dogs, "Downloads the photo", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

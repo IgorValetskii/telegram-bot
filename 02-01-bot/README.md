@@ -35,7 +35,8 @@ Open `/health` on the deployed service or run `curl -i http://localhost:3002/hea
 
 ## Commands
 
-- `/start` greets the user by name when available and shows three examples.
+- `/start` greets the user by name when available and shows four examples.
+- `/dog` sends one random dog photo without a caption. Extra words are ignored. Each request makes a fresh selection from Dog CEO, so repeats are possible.
 - `/joke` returns a random safe joke in English. Use `/joke programming` to choose a topic. Categories are Any, Programming, Misc, Dark, Pun, Spooky and Christmas. JokeAPI also accepts Coding, Development, Miscellaneous and Halloween.
 - `/weather New York` shows local time, current conditions, temperature, feels-like temperature, wind and humidity.
 - `/convert 100 USD EUR` converts a positive amount between two currencies and shows the rate and its date. Decimal commas and points are accepted.
@@ -55,4 +56,5 @@ Commands are case-insensitive and support the group suffix, for example `/Weathe
 | Currency conversion | [Scenario](docs/use-cases/user/uc-convert-currency.puml) | [Components](docs/C4/components/convert-currency.puml) |
 | Current weather | [Scenario](docs/use-cases/user/uc-get-weather.puml) | [Components](docs/C4/components/get-weather.puml) |
 | Random joke | [Scenario](docs/use-cases/user/uc-get-joke.puml) | [Components](docs/C4/components/get-joke.puml) |
+| Random dog photo | [Scenario](docs/use-cases/user/uc-get-dog-photo.puml) | [Components](docs/C4/components/get-dog-photo.puml) |
 | Unrecognized message | [Scenario](docs/use-cases/user/uc-unrecognized-message.puml) | [Components](docs/C4/components/unrecognized-message.puml) |

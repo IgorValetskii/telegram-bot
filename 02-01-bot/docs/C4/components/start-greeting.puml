@@ -8,7 +8,7 @@ System_Ext(telegram, "Telegram", "Delivers updates and receives replies.")
 Container_Boundary(backend, "Bot Backend") {
     Boundary(presentation, "Presentation") {
         Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and extracts message data.")
-        Component(presenter, "startGreetingPresenter", "JavaScript", "Greets by name when available. Shows /convert, /weather and /joke examples.")
+        Component(presenter, "startGreetingPresenter", "JavaScript", "Greets by name when available. Shows /convert, /weather, /joke and /dog examples.")
     }
 
     Boundary(application, "Application") {

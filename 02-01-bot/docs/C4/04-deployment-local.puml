@@ -7,6 +7,7 @@ System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot A
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
 System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
+System_Ext(dogs, "Dog CEO", "Provides random dog photo URLs and hosts the images.")
 
 System_Ext(endpoint, "Cloudflare Tunnel", "Receives webhook requests at the public HTTPS URL.")
 
@@ -21,10 +22,12 @@ Deployment_Node(workstation, "Developer Workstation", "Local machine") {
 Rel_L(telegram, endpoint, "Posts updates to /telegram/webhook", "HTTPS")
 Rel_U(endpoint, agent, "Forwards updates through the established tunnel", "Cloudflare Tunnel")
 Rel_R(agent, backend, "Forwards POST /telegram/webhook to localhost:3002 by default", "HTTP")
-Rel_D(backend, telegram, "setWebhook, sendMessage", "HTTPS")
+Rel_D(backend, telegram, "setWebhook, sendMessage, sendPhoto", "HTTPS")
 Rel(backend, weather, "Gets current weather", "HTTPS")
 Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
 Rel(backend, jokes, "Requests safe jokes", "HTTPS")
+Rel(backend, dogs, "Gets a random photo URL", "HTTPS")
+Rel(telegram, dogs, "Downloads the photo", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

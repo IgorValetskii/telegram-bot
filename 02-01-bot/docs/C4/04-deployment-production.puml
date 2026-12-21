@@ -8,6 +8,7 @@ System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot A
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
 System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
+System_Ext(dogs, "Dog CEO", "Provides random dog photo URLs and hosts the images.")
 
 Deployment_Node(render, "Render", "Managed hosting with TLS termination") {
     Deployment_Node(service, "ask-me-bot", "Web Service, Node.js 24") {
@@ -17,10 +18,12 @@ Deployment_Node(render, "Render", "Managed hosting with TLS termination") {
 
 Rel_U(github, render, "Supplies source from 02-01-bot for deployment", "Git")
 Rel_U(telegram, backend, "POST /telegram/webhook", "HTTPS")
-Rel_D(backend, telegram, "setWebhook, sendMessage", "HTTPS")
+Rel_D(backend, telegram, "setWebhook, sendMessage, sendPhoto", "HTTPS")
 Rel(backend, weather, "Gets current weather", "HTTPS")
 Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
 Rel(backend, jokes, "Requests safe jokes", "HTTPS")
+Rel(backend, dogs, "Gets a random photo URL", "HTTPS")
+Rel(telegram, dogs, "Downloads the photo", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

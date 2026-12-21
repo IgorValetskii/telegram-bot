@@ -1,0 +1,33 @@
+@startuml
+title Случайное фото собаки
+hide footbox
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #E1F4F1
+  ParticipantBorderColor #14766D
+  ArrowColor #24516D
+  GroupHeaderBackgroundColor #DBEAF8
+}
+actor "Пользователь" as user
+participant "Система" as bot
+
+user -> bot : /dog
+note over user, bot
+В группе можно написать /Dog@MyBot. Регистр и лишние пробелы не важны.
+Слова после команды игнорируются, например /dog пожалуйста.
+end note
+alt Фото доставлено
+    bot --> user : Одно фото собаки в том же чате без подписи и текстовой ссылки
+    opt Пользователь хочет ещё одно фото
+        user -> bot : /dog
+        bot --> user : Ещё одно случайное фото собаки
+        note over user, bot
+        Случайный выбор может повториться.
+        end note
+    end
+else Сервис фото недоступен
+    bot --> user : «⚠️ Сервис с фото собак сейчас недоступен, попробуй позже.»
+else Не удалось отправить картинку в чат
+    bot --> user : «⚠️ Не получилось отправить фото, попробуй ещё раз.»
+end
+@enduml

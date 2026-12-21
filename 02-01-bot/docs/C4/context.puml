@@ -3,19 +3,22 @@
 
 title System Context - Telegram Bot (Production)
 
-Person(user, "Bot User", "Asks for weather, currency conversions and jokes in a Telegram chat.")
-System(bot, "Telegram Bot", "Provides current weather, currency conversion, jokes and command help.")
+Person(user, "Bot User", "Asks for weather, currency conversions, jokes and dog photos in a Telegram chat.")
+System(bot, "Telegram Bot", "Provides current weather, currency conversion, jokes, dog photos and command help.")
 System_Ext(telegram, "Telegram", "Hosts the chat and delivers messages between the user and the bot.")
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
 System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
+System_Ext(dogs, "Dog CEO", "Provides random dog photo URLs and hosts the images.")
 
 Rel(user, telegram, "Sends commands and reads replies in the Telegram app")
 Rel(telegram, bot, "Delivers messages via webhook", "HTTPS")
-Rel(bot, telegram, "Sends chat replies")
+Rel(bot, telegram, "Sends text replies and photos")
 Rel(bot, weather, "Looks up current weather")
 Rel(bot, currency, "Looks up exchange rates for currency pairs")
 Rel(bot, jokes, "Requests a safe joke by topic or from any category")
+Rel(bot, dogs, "Requests a random dog photo")
+Rel(telegram, dogs, "Downloads the photo", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

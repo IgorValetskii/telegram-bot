@@ -1,0 +1,34 @@
+@startuml
+!include <C4/C4_Component>
+
+title Bot Backend | Random dog photo
+
+System_Ext(telegram, "Telegram", "Delivers updates and receives replies.")
+System_Ext(dogs, "Dog CEO", "Provides random dog photo URLs and hosts the images.")
+
+Container_Boundary(backend, "Bot Backend") {
+    Boundary(presentation, "Presentation") {
+        Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and recognizes /dog.")
+        Component(presenter, "getDogPhotoPresenter", "JavaScript", "Formats text for retrieval or delivery failures.")
+    }
+
+    Boundary(application, "Application") {
+        Component(useCase, "getDogPhotoUseCase", "JavaScript", "Requests one photo and handles retrieval and delivery failures.")
+    }
+
+    Boundary(adapters, "Adapters") {
+        Component(sender, "telegramApiClient", "Fetch API", "Sends a photo by URL or a text message.")
+        Component(client, "dogApiClient", "Fetch API", "Validates the response and returns an HTTPS photo URL.")
+    }
+}
+
+Rel(telegram, routes, "POST /telegram/webhook", "HTTPS")
+Rel(routes, useCase, "/dog", "chatId")
+Rel(useCase, presenter, "Requests error text on failure")
+Rel(useCase, sender, "Sends photo or error", "chatId, photoUrl or text")
+Rel(sender, telegram, "sendPhoto or sendMessage", "HTTPS")
+Rel(useCase, client, "Requests a random photo URL")
+Rel(client, dogs, "GET /api/breeds/image/random", "HTTPS")
+
+Rel(telegram, dogs, "Downloads the photo", "HTTPS")
+@enduml
