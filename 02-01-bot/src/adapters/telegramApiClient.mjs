@@ -1,4 +1,4 @@
-import { TELEGRAM_TOKEN, WEBHOOK_SECRET } from "../../token.mjs";
+import { TELEGRAM_TOKEN, WEBHOOK_SECRET } from "../config.mjs";
 
 export const telegramApiClient = {
 
@@ -20,9 +20,6 @@ export const telegramApiClient = {
     },
 
     async setWebhook(webhookUrl) {
-        if (!/^[A-Za-z0-9_-]{1,256}$/.test(WEBHOOK_SECRET) || /\s/.test(WEBHOOK_SECRET)) {
-            throw new Error("Invalid WEBHOOK_SECRET format");
-        }
         const response = await fetch(`${this.baseUrl}/setWebhook`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},

@@ -1,5 +1,5 @@
 import {Hono} from "hono";
-import {WEBHOOK_SECRET} from "../../token.mjs";
+import {WEBHOOK_SECRET} from "../config.mjs";
 import {convertCurrencyUseCase} from "../application/convertCurrencyUseCase.mjs";
 import {startGreetingUseCase} from "../application/startGreetingUseCase.mjs";
 import {unrecognizedMessageUseCase} from "../application/unrecognizedMessageUseCase.mjs";
@@ -19,7 +19,7 @@ function parseCurrency(value) {
 }
 
 telegramWebhookRoutes.post(webhookPath, async (c) => {
-    if (!WEBHOOK_SECRET || c.req.header("X-Telegram-Bot-Api-Secret-Token") !== WEBHOOK_SECRET) {
+    if (c.req.header("X-Telegram-Bot-Api-Secret-Token") !== WEBHOOK_SECRET) {
         return c.json({message: "Unauthorized"}, 401);
     }
 

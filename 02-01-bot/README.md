@@ -2,14 +2,18 @@
 
 ## Run locally
 
-Use Node.js 20+ with pnpm 10.34.10 and copy `token.example.mjs` to `token.mjs` in the project root. Fill in the three secrets locally.
+Use Node.js 20.12+ (21.7+ on Node 21) with pnpm 10.34.10. Copy `.env.example` to `.env.local` in this directory.
+
+Set `TELEGRAM_TOKEN`, `WEATHER_SECRET`, and `WEBHOOK_SECRET` (1–256 ASCII letters, digits, underscores or hyphens). Set `WEBHOOK_BASE_URL` to your public HTTPS origin, for example `https://example.ngrok-free.dev`. The bot adds `/telegram/webhook` automatically.
+
+Process environment variables take precedence over `.env.local`, which overrides `.env`. Both files are optional and ignored by Git. Startup fails if any required value is missing or blank. Only `PORT` has a default (3002).
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Starting the bot registers the Telegram webhook. To run the tunnel in a separate terminal, use `pnpm run tunnel` with ngrok installed.
+Starting the bot registers the Telegram webhook. Run `pnpm run tunnel` in a separate terminal for port 3002. For a custom port, run `ngrok http <port>`. Update `WEBHOOK_BASE_URL` and restart the bot whenever the public URL changes.
 
 ## Commands
 

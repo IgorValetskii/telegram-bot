@@ -1,4 +1,4 @@
-import {WEATHER_SECRET} from "../../token.mjs";
+import {WEATHER_SECRET} from "../config.mjs";
 
 function isValidLocalTime(value) {
     if (typeof value !== "string") return false;
