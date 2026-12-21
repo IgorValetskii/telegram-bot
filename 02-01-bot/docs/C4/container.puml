@@ -1,7 +1,7 @@
 @startuml
 !include <C4/C4_Container>
 
-title Containers - Telegram Bot
+title Containers - Telegram Bot (Production)
 
 System_Ext(telegram, "Telegram", "Delivers updates and exposes the Telegram Bot API.")
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
@@ -14,7 +14,7 @@ System_Boundary(bot, "Telegram Bot") {
 Rel(telegram, backend, "Delivers message updates to POST /telegram/webhook", "HTTPS, JSON")
 Rel(backend, telegram, "Registers the webhook via setWebhook and sends replies via sendMessage", "HTTPS, JSON")
 Rel(backend, weather, "Gets current conditions via GET /v1/current.json", "HTTPS, JSON")
-Rel(backend, currency, "Gets the reference rate via GET /v2/rate/{currency}/usd", "HTTPS, JSON")
+Rel(backend, currency, "Gets the rate via GET /v2/rate/{from}/{to}", "HTTPS, JSON")
 
 SHOW_LEGEND()
 @enduml

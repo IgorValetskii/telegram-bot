@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Deployment>
+
+title Deployment - Telegram Bot (Production)
+
+System_Ext(github, "GitHub", "Hosts the Telegram-bot repository and render.yaml.")
+System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot API.")
+System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
+System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+
+Deployment_Node(render, "Render", "Managed hosting with TLS termination") {
+    Deployment_Node(service, "ask-me-bot", "Web Service, Node.js 24") {
+        Container(backend, "Bot Backend", "Node.js, Hono", "Runs src/index.mjs on PORT with configuration from environment variables.")
+    }
+}
+
+Rel_U(github, render, "Supplies source from 02-01-bot for deployment", "Git")
+Rel_U(telegram, backend, "POST /telegram/webhook", "HTTPS")
+Rel_D(backend, telegram, "setWebhook, sendMessage", "HTTPS")
+Rel(backend, weather, "Gets current weather", "HTTPS")
+Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
+
+SHOW_LEGEND()
+@enduml

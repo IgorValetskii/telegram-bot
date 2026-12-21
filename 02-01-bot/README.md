@@ -16,7 +16,7 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Starting the bot registers the Telegram webhook. Run `pnpm run tunnel` in a separate terminal for port 3002. For a custom port, run `ngrok http <port>`. Update `PUBLIC_URL` and restart the bot whenever the public URL changes.
+For the [local deployment](docs/C4/04-deployment-local.puml), run `cloudflared tunnel --url http://localhost:3002` in a separate terminal before starting the bot. Replace 3002 if you changed `PORT`. Alternatively, `pnpm run tunnel` starts ngrok on port 3002. Set `PUBLIC_URL` to the tunnel's public HTTPS origin and restart the bot whenever it changes.
 
 ## Deploy on Render
 
@@ -36,6 +36,11 @@ Starting a local instance with the same Telegram token replaces the deployed web
 - `/convert 100 USD EUR` converts a positive amount between two currencies and shows the rate and its date. Decimal commas and points are accepted.
 
 Commands are case-insensitive and support the group suffix, for example `/Weather@MyBot Минск`. Other messages show the two available actions.
+
+## C4 diagrams
+
+- Production [system context](docs/C4/context.puml) and [containers](docs/C4/container.puml)
+- Deployment on [Render](docs/C4/04-deployment-production.puml) and [local development with Cloudflare Tunnel](docs/C4/04-deployment-local.puml)
 
 ## Diagrams by use case
 

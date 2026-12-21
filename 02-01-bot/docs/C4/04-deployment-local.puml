@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Deployment>
+
+title Deployment - Local development with Cloudflare Tunnel
+
+System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot API.")
+System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
+System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+
+System_Ext(endpoint, "Cloudflare Tunnel", "Receives webhook requests at the public HTTPS URL.")
+
+Deployment_Node(workstation, "Developer Workstation", "Local machine") {
+    Container(agent, "cloudflared", "Tunnel connector", "Opens an outbound tunnel to Cloudflare.")
+
+    Deployment_Node(runtime, "Node.js Process", "Node.js") {
+        Container(backend, "Bot Backend", "Hono, @hono/node-server", "Runs src/index.mjs and listens on PORT (default 3002).")
+    }
+}
+
+Rel_L(telegram, endpoint, "Posts updates to /telegram/webhook", "HTTPS")
+Rel_U(endpoint, agent, "Forwards updates through the established tunnel", "Cloudflare Tunnel")
+Rel_R(agent, backend, "Forwards POST /telegram/webhook to localhost:3002 by default", "HTTP")
+Rel_D(backend, telegram, "setWebhook, sendMessage", "HTTPS")
+Rel(backend, weather, "Gets current weather", "HTTPS")
+Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
