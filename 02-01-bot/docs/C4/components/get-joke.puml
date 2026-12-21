@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Component>
+
+title Bot Backend | Random joke
+
+System_Ext(telegram, "Telegram", "Delivers updates and receives replies.")
+System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
+
+Container_Boundary(backend, "Bot Backend") {
+    Boundary(presentation, "Presentation") {
+        Component(routes, "telegramWebhookRoutes", "Hono", "Validates the webhook secret and parses /joke and its arguments.")
+        Component(presenter, "getJokePresenter", "JavaScript", "Formats one message with a joke, hint or error.")
+    }
+
+    Boundary(application, "Application") {
+        Component(useCase, "getJokeUseCase", "JavaScript", "Checks the category format and selects a safe joke or an error.")
+    }
+
+    Boundary(adapters, "Adapters") {
+        Component(sender, "telegramApiClient", "Fetch API", "Sends text to the selected chat.")
+        Component(client, "jokeApiClient", "Fetch API", "Checks joke fields, safe and flags. Recognizes no matches (106).")
+    }
+}
+
+Rel(telegram, routes, "POST /telegram/webhook", "HTTPS")
+Rel(routes, useCase, "/joke", "chatId, category")
+Rel(useCase, presenter, "Requests reply text")
+Rel(useCase, sender, "Sends reply", "chatId, text")
+Rel(sender, telegram, "sendMessage", "HTTPS")
+Rel(useCase, client, "Requests a joke for a valid category or Any")
+Rel(client, jokes, "GET /joke/{category}?safe-mode", "HTTPS")
+
+@enduml

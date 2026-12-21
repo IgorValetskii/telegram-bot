@@ -7,6 +7,7 @@ System_Ext(github, "GitHub", "Hosts the Telegram-bot repository and render.yaml.
 System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot API.")
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
 
 Deployment_Node(render, "Render", "Managed hosting with TLS termination") {
     Deployment_Node(service, "ask-me-bot", "Web Service, Node.js 24") {
@@ -19,6 +20,7 @@ Rel_U(telegram, backend, "POST /telegram/webhook", "HTTPS")
 Rel_D(backend, telegram, "setWebhook, sendMessage", "HTTPS")
 Rel(backend, weather, "Gets current weather", "HTTPS")
 Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
+Rel(backend, jokes, "Requests safe jokes", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

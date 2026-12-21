@@ -6,6 +6,7 @@ title Deployment - Local development with Cloudflare Tunnel
 System_Ext(telegram, "Telegram", "Delivers webhook updates and exposes the Bot API.")
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
 
 System_Ext(endpoint, "Cloudflare Tunnel", "Receives webhook requests at the public HTTPS URL.")
 
@@ -23,6 +24,7 @@ Rel_R(agent, backend, "Forwards POST /telegram/webhook to localhost:3002 by defa
 Rel_D(backend, telegram, "setWebhook, sendMessage", "HTTPS")
 Rel(backend, weather, "Gets current weather", "HTTPS")
 Rel(backend, currency, "Gets exchange rates for currency pairs", "HTTPS")
+Rel(backend, jokes, "Requests safe jokes", "HTTPS")
 
 SHOW_LEGEND()
 @enduml

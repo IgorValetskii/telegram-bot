@@ -1,0 +1,45 @@
+@startuml
+title Случайная шутка или шутка по теме
+hide footbox
+skinparam shadowing false
+skinparam sequence {
+  ParticipantBackgroundColor #E1F4F1
+  ParticipantBorderColor #14766D
+  ArrowColor #24516D
+  GroupHeaderBackgroundColor #DBEAF8
+}
+actor "Пользователь" as user
+participant "Система" as bot
+
+note over user, bot
+Без категории подходит любая тема. Название темы пишут латинскими буквами.
+Регистр и лишние пробелы не важны. В группе можно написать /Joke@MyBot PROGRAMMING.
+Coding и Development означают Programming, Miscellaneous — Misc, Halloween — Spooky.
+end note
+
+alt Случайная шутка из двух частей
+    user -> bot : /joke
+    bot --> user : «😄 What do you call a pile of kittens?\n\nA meowntain.»
+else Шутка из одной части по выбранной теме
+    user -> bot : /joke programming
+    bot --> user : «😄 My code works on my machine. So I shipped the machine.»
+else Неверный формат команды
+    user -> bot : /joke programming please
+    bot --> user : «🤔 Не понял запрос.\nФормат: /joke или /joke <категория>\nНапример: /joke programming\n\nКатегории: Any, Programming, Misc, Dark, Pun, Spooky, Christmas»
+else Категория неизвестна или в ней нет безопасных шуток
+    user -> bot : /joke foo
+    bot --> user : «❌ Не нашёл шуток в категории «foo».\nФормат: /joke или /joke <категория>\nНапример: /joke programming\n\nКатегории: Any, Programming, Misc, Dark, Pun, Spooky, Christmas»
+else Без категории не нашлось ни одной безопасной шутки
+    user -> bot : /joke
+    bot --> user : «😔 Сейчас нет доступных шуток, попробуй позже.»
+else Сервис недоступен или безопасность ответа не подтверждена
+    user -> bot : /joke programming
+    bot --> user : «⚠️ Сервис шуток сейчас недоступен, попробуй позже.»
+end
+
+note over user, bot
+С темой и без неё возможны оба вида шуток. Бот показывает только безопасные шутки
+на английском языке одним сообщением. Между частями — пустая строка без задержки.
+При повторном запросе может попасться та же шутка.
+end note
+@enduml

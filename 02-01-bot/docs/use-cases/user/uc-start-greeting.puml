@@ -18,9 +18,9 @@ note over user, bot
 end note
 
 alt В профиле указано имя
-    bot --> user : «👋 Привет, Аня! Я умею конвертировать валюты и показывать погоду.\nПопробуй, например:\n/convert 100 USD EUR\n/weather Минск»
+    bot --> user : «👋 Привет, Аня! Я умею конвертировать валюты, показывать погоду и шутить.\nПопробуй, например:\n/convert 100 USD EUR\n/weather Минск\n/joke programming»
 else Имя отсутствует
-    bot --> user : «👋 Привет! Я умею конвертировать валюты и показывать погоду.\nПопробуй, например:\n/convert 100 USD EUR\n/weather Минск»
+    bot --> user : «👋 Привет! Я умею конвертировать валюты, показывать погоду и шутить.\nПопробуй, например:\n/convert 100 USD EUR\n/weather Минск\n/joke programming»
 end
 
 @enduml

@@ -6,6 +6,7 @@ title Containers - Telegram Bot (Production)
 System_Ext(telegram, "Telegram", "Delivers updates and exposes the Telegram Bot API.")
 System_Ext(weather, "WeatherAPI", "Provides current weather conditions.")
 System_Ext(currency, "Frankfurter", "Provides reference exchange rates.")
+System_Ext(jokes, "JokeAPI", "Provides random jokes in English.")
 
 System_Boundary(bot, "Telegram Bot") {
     Container(backend, "Bot Backend", "Node.js, Hono", "Authenticates webhook requests, dispatches commands, and sends replies.")
@@ -15,6 +16,7 @@ Rel(telegram, backend, "Delivers message updates to POST /telegram/webhook", "HT
 Rel(backend, telegram, "Registers the webhook via setWebhook and sends replies via sendMessage", "HTTPS, JSON")
 Rel(backend, weather, "Gets current conditions via GET /v1/current.json", "HTTPS, JSON")
 Rel(backend, currency, "Gets the rate via GET /v2/rate/{from}/{to}", "HTTPS, JSON")
+Rel(backend, jokes, "GET /joke/{category}?safe-mode", "HTTPS, JSON")
 
 SHOW_LEGEND()
 @enduml

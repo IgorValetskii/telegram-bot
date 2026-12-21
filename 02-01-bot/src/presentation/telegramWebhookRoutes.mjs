@@ -4,6 +4,7 @@ import {convertCurrencyUseCase} from "../application/convertCurrencyUseCase.mjs"
 import {startGreetingUseCase} from "../application/startGreetingUseCase.mjs";
 import {unrecognizedMessageUseCase} from "../application/unrecognizedMessageUseCase.mjs";
 import {getWeatherUseCase} from "../application/getWeatherUseCase.mjs";
+import {getJokeUseCase} from "../application/getJokeUseCase.mjs";
 
 export const webhookPath = "/telegram/webhook";
 export const telegramWebhookRoutes = new Hono();
@@ -37,6 +38,9 @@ telegramWebhookRoutes.post(webhookPath, async (c) => {
         switch (command) {
             case "/start":
                 await startGreetingUseCase.execute({chatId, firstName: message.from?.first_name?.trim() || null});
+                break;
+            case "/joke":
+                await getJokeUseCase.execute({chatId, category: args.join(" ") || null});
                 break;
             case "/weather":
                 await getWeatherUseCase.execute({chatId, city: args.join(" ") || null});
