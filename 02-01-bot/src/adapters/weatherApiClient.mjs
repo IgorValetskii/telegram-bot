@@ -1,4 +1,4 @@
-import {WEATHER_SECRET} from "../config.mjs";
+import {WEATHER_API_KEY} from "../config.mjs";
 
 function isValidLocalTime(value) {
     if (typeof value !== "string") return false;
@@ -12,7 +12,7 @@ function isValidLocalTime(value) {
 export const weatherApiClient = {
     async getCurrentWeather(city) {
         const url = new URL("https://api.weatherapi.com/v1/current.json");
-        url.search = new URLSearchParams({key: WEATHER_SECRET, q: city, lang: "ru"});
+        url.search = new URLSearchParams({key: WEATHER_API_KEY, q: city, lang: "ru"});
 
         const response = await fetch(url, {signal: AbortSignal.timeout(5000)});
         if (!response.ok) {

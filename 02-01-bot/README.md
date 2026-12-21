@@ -2,9 +2,12 @@
 
 ## Run locally
 
-Use Node.js 20.12+ (21.7+ on Node 21) with pnpm 10.34.10. Copy `.env.example` to `.env.local` in this directory.
+Use Node.js 24 and pnpm 10.34.10. Run commands from `02-01-bot/`. Keep both env files next to `package.json`.
 
-Set `TELEGRAM_TOKEN`, `WEATHER_SECRET`, and `WEBHOOK_SECRET` (1–256 ASCII letters, digits, underscores or hyphens). Set `WEBHOOK_BASE_URL` to your public HTTPS origin, for example `https://example.ngrok-free.dev`. The bot adds `/telegram/webhook` automatically.
+- `.env` can set local defaults such as `PORT=3002`.
+- Copy `.env.example` to `.env.local` and fill in the four required values. Remove the optional `PORT` line if you set it in `.env`.
+
+Set `TELEGRAM_TOKEN`, `WEATHER_API_KEY`, and `WEBHOOK_SECRET` (1–256 ASCII letters, digits, underscores or hyphens). Set `PUBLIC_URL` to your public HTTPS origin, for example `https://example.ngrok-free.dev`. The bot adds `/telegram/webhook` automatically.
 
 Process environment variables take precedence over `.env.local`, which overrides `.env`. Both files are optional and ignored by Git. Startup fails if any required value is missing or blank. Only `PORT` has a default (3002).
 
@@ -13,7 +16,15 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Starting the bot registers the Telegram webhook. Run `pnpm run tunnel` in a separate terminal for port 3002. For a custom port, run `ngrok http <port>`. Update `WEBHOOK_BASE_URL` and restart the bot whenever the public URL changes.
+Starting the bot registers the Telegram webhook. Run `pnpm run tunnel` in a separate terminal for port 3002. For a custom port, run `ngrok http <port>`. Update `PUBLIC_URL` and restart the bot whenever the public URL changes.
+
+## Deploy on Render
+
+Select the repository's `render.yaml` as a Blueprint. Its `rootDir` is `02-01-bot`. Enter `TELEGRAM_TOKEN`, `WEBHOOK_SECRET` and `WEATHER_API_KEY` when prompted. Render supplies `PORT` and `RENDER_EXTERNAL_URL`. Set `PUBLIC_URL` only to override the default HTTPS origin.
+
+No file upload is required. If you also configure a Render Secret File named `.env`, Node reads it from `/etc/secrets/.env`. Dashboard environment variables take precedence. Keep local files out of Git.
+
+Starting a local instance with the same Telegram token replaces the deployed webhook. Use a separate bot for local testing.
 
 ## Commands
 

@@ -3,3 +3,4 @@ token.mjs
 /node_modules/
 /.env
 /.env.local
+/.render/.env

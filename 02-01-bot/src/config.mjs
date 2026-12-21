@@ -11,6 +11,7 @@ function readEnvFile(name) {
 }
 
 const env = {...readEnvFile("../.env"), ...readEnvFile("../.env.local"), ...process.env};
+env.PUBLIC_URL ??= env.RENDER_EXTERNAL_URL;
 
 function required(name) {
     const value = env[name]?.trim();
@@ -20,15 +21,15 @@ function required(name) {
 
 export const TELEGRAM_TOKEN = required("TELEGRAM_TOKEN");
 export const WEBHOOK_SECRET = required("WEBHOOK_SECRET");
-export const WEATHER_SECRET = required("WEATHER_SECRET");
-export const WEBHOOK_BASE_URL = required("WEBHOOK_BASE_URL");
+export const WEATHER_API_KEY = required("WEATHER_API_KEY");
+export const PUBLIC_URL = required("PUBLIC_URL");
 export const PORT = Number(env.PORT ?? 3002);
 
 if (!/^[A-Za-z0-9_-]{1,256}$/.test(WEBHOOK_SECRET)) {
     throw new Error("Invalid WEBHOOK_SECRET format");
 }
-if (!URL.canParse(WEBHOOK_BASE_URL) || new URL(WEBHOOK_BASE_URL).protocol !== "https:") {
-    throw new Error("WEBHOOK_BASE_URL must be an HTTPS URL");
+if (!URL.canParse(PUBLIC_URL) || new URL(PUBLIC_URL).protocol !== "https:") {
+    throw new Error("PUBLIC_URL must be an HTTPS URL");
 }
 if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
     throw new Error("PORT must be an integer between 1 and 65535");
