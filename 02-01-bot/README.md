@@ -20,9 +20,12 @@ Starting the bot registers the Telegram webhook. Run `pnpm run tunnel` in a sepa
 
 ## Deploy on Render
 
-Select the repository's `render.yaml` as a Blueprint. Its `rootDir` is `02-01-bot`. Enter `TELEGRAM_TOKEN`, `WEBHOOK_SECRET` and `WEATHER_API_KEY` when prompted. Render supplies `PORT` and `RENDER_EXTERNAL_URL`. Set `PUBLIC_URL` only to override the default HTTPS origin.
+Use the repository's `render.yaml` as a Blueprint. The service runs from `02-01-bot`. Render supplies `PORT` and `RENDER_EXTERNAL_URL`. Set `PUBLIC_URL` only to override the default HTTPS origin.
 
-No file upload is required. If you also configure a Render Secret File named `.env`, Node reads it from `/etc/secrets/.env`. Dashboard environment variables take precedence. Keep local files out of Git.
+1. In the service dashboard, open **Environment → Secret Files** and add a file named `.env`.
+2. Add the production values for `TELEGRAM_TOKEN`, `WEBHOOK_SECRET` and `WEATHER_API_KEY`, one `KEY=value` per line. If you keep a local copy in `02-01-bot/.render/.env`, copy its contents manually. Git ignores this file.
+3. Check **Environment Variables** for duplicate keys, including any entered during Blueprint setup. Remove duplicates after verifying the file contents. Environment variables override the file. Keep `NODE_VERSION`.
+4. Save the changes and redeploy. Node starts with `--env-file=/etc/secrets/.env` and exits before starting the server if the file is missing.
 
 Starting a local instance with the same Telegram token replaces the deployed webhook. Use a separate bot for local testing.
 

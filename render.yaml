@@ -6,8 +6,8 @@ services:
     rootDir: 02-01-bot
     # No `corepack enable` here: Render already provides pnpm, and enable fails with EROFS
     buildCommand: pnpm install --frozen-lockfile
-    # Dashboard variables take precedence over the optional Secret File.
-    startCommand: node --env-file-if-exists=/etc/secrets/.env src/index.mjs
+    # Requires a Render Secret File named .env.
+    startCommand: node --env-file=/etc/secrets/.env src/index.mjs
     envVars:
       # Keep the Node version in YAML: do not delete it in the dashboard
       - key: NODE_VERSION
