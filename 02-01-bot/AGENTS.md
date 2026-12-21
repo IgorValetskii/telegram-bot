@@ -13,12 +13,33 @@ The bot runs as a Node.js HTTP server with Hono. The entry point, `src/index.mjs
 ## Development rules
 
 - Add use cases to `src/application/`, webhook handlers and presenters to `src/presentation/`, and external API integrations to `src/adapters/`.
-- Define each use case, presenter, and API client as an object literal in its own module with a named export. Match the filename to the object name and use the `UseCase` suffix for use cases and `Presenter` for presenters.
-- Import concrete objects directly. Webhook handlers call application use cases and pass only the inputs they need, such as `chatId` and `city`.
-- Each use case calls its presenter directly to get text and sends it through `telegramApiClient`. A use case may send multiple messages to different recipients. Keep delivery decisions out of the router.
-- Presenters return strings and own wording, emoji, number formatting and layout. Keep calculations and business decisions in use cases. Presenters never call adapters.
+- Define each use case, presenter, and API client as an object literal in its own module with a named export. Match the filename to the object name. Use the `UseCase` suffix for use cases.
 - Route plain text, unknown commands and non-text messages to `unrecognizedMessageUseCase`. Show only `/convert` and `/weather` in the help message.
-- Keep the design to three layers. Avoid classes, factories, dependency inversion, separate entities, and interfaces.
+- At this stage, keep the three-layer design and import concrete objects directly. Avoid classes, factories, dependency inversion, separate entities, and interfaces.
+
+## Dependency rules
+
+- Webhook handlers in `presentation/` parse commands and call use cases in `application/` with only the inputs they need, such as `chatId` and `city`.
+- Use cases call API clients in `adapters/`. Each use case decides which messages to send and to whom, gets the text from its presenter, and sends it through `telegramApiClient`. A use case may send multiple messages to different recipients.
+- `application/` must never import from `presentation/` except for one temporary exception. Each use case may import only its own presenter. Remove this exception once use cases depend on presenter ports.
+
+## Presenter conventions
+
+- Define one presenter per use case in `src/presentation/<scenario>Presenter.mjs`. For example, `convertCurrencyUseCase` uses the named export `convertCurrencyPresenter` from `convertCurrencyPresenter.mjs`.
+- Name methods after business outcomes, such as `converted`, `unknownCurrency`, and `ratesUnavailable`. Methods accept plain data and return only strings.
+- Presenters own wording, emoji, number formatting, and layout. They perform no I/O and never call adapters. Keep calculations and business decisions in use cases so the move to presenter ports is mechanical.
+
+## Planned evolution
+
+### Current compromises
+
+- Each use case accepts a Telegram `chatId` and imports `telegramApiClient` directly. A REST endpoint cannot reuse the scenario independently of Telegram delivery.
+- Importing a concrete presenter creates a temporary dependency from `application/` to `presentation/`.
+
+### Target architecture
+
+- Define presenter and message delivery ports (interfaces) in `application/`. Implement them in the infrastructure layer. Use cases will depend on these ports, eliminating the `application/` → `presentation/` dependency.
+- Replace `chatId` in use case inputs with a channel-neutral `recipientId`.
 
 ## Documentation
 
