@@ -11,6 +11,7 @@ export const telegramApiClient = {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ chat_id: chatId, text }),
+                signal: AbortSignal.timeout(5000),
             },
         );
         const data = await response.json();

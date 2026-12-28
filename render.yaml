@@ -10,8 +10,8 @@ services:
     startCommand: node --env-file=/etc/secrets/.env src/index.mjs
     buildFilter:
       ignoredPaths:
-        - docs/**
-        - "*.md"
+        - 02-01-bot/docs/**
+        - "02-01-bot/*.md"
     envVars:
       # Keep the Node version in YAML: do not delete it in the dashboard
       - key: NODE_VERSION

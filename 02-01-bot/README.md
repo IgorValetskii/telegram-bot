@@ -9,7 +9,7 @@ Use Node.js 24 and pnpm 10.34.10. Run commands from `02-01-bot/`. Keep both env 
 
 Set `TELEGRAM_TOKEN`, `WEATHER_API_KEY`, and `WEBHOOK_SECRET` (1–256 ASCII letters, digits, underscores or hyphens). Set `PUBLIC_URL` to your public HTTPS origin, for example `https://example.ngrok-free.dev`. The bot adds `/telegram/webhook` automatically.
 
-Process environment variables take precedence over `.env.local`, which overrides `.env`. Both files are optional and ignored by Git. Startup fails if any required value is missing or blank. Only `PORT` has a default (3002).
+Process environment variables take precedence over `.env.local`, which overrides `.env`. Both files are optional and ignored by Git. `PORT` defaults to 3002. If `PUBLIC_URL` is unset, the bot uses `RENDER_EXTERNAL_URL`. Startup fails if any required value is still missing or blank.
 
 ```sh
 pnpm install --frozen-lockfile
